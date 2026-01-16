@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary p-3">
+        <span class="navbar-brand mb-0 h1">Patient Portal</span>
+        <a href="/auth/logout" class="btn btn-light text-primary">Logout</a>
+    </nav>
+
+    <div class="container mt-5">
+        <h3>My Medical Results</h3>
+        <p class="text-muted">These results are decrypted securely for your view only.</p>
+
+        <% if (results.length === 0) { %>
+            <div class="alert alert-warning">No results found yet.</div>
+        <% } else { %>
+            <table class="table table-bordered table-striped mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Date</th>
+                        <th>Result (Decrypted)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% results.forEach(result => { %>
+                        <tr>
+                            <td><%= result.patientName %></td>
+                            <td><%= result.testDate %></td>
+                            <td class="text-success fw-bold"><%= result.realResult %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+</body>
+</html>

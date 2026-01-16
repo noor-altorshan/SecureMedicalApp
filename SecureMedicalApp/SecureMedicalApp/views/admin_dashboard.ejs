@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark p-3">
+        <span class="navbar-brand mb-0 h1">Admin Dashboard </span>
+        <a href="/auth/logout" class="btn btn-danger">Logout</a>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="alert alert-info">
+            <strong>Security Note:</strong> Any data entered here will be encrypted (AES) before saving to the database.
+        </div>
+
+        <div class="card">
+            <div class="card-header">Add New Medical Result</div>
+            <div class="card-body">
+                <form action="/admin/add-result" method="POST">
+                    <div class="mb-3">
+                        <label>Patient Username (Must exist)</label>
+                        <input type="text" name="username" class="form-control" placeholder="e.g. ahmad123" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Patient Full Name</label>
+                        <input type="text" name="patientName" class="form-control" placeholder="e.g. Ahmad Ali" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Medical Result (Sensitive Data)</label>
+                        <textarea name="resultText" class="form-control" rows="3" placeholder="e.g. Blood Test: Negative" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Encrypt & Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
